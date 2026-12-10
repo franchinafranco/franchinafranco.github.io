@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La nostra storia | Storie e Motori</title><meta name="description" content="Museo di moto, Vespe, auto e oggetti d'epoca, tutti funzionanti, a Rodì Milici (Messina). Inaugurato il 2 gennaio 2026.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+/* ===== Base del sito: intestazione, menu, piè di pagina ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:#2a3344;
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  background-color:#f3ead8;
+  position:relative;
+}
+/* pergamena della locandina dietro intestazione + hero, poi sfuma nel crema */
+body::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:min(1200px,150vh);
+  background-image:url(assets/sfondo-pergamena.jpg);
+  background-position:center top;
+  background-size:max(100vw,1100px) auto;
+  background-repeat:no-repeat;
+  z-index:-1;
+  pointer-events:none;
+}
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,rgba(250,243,230,.55),rgba(247,237,222,.22));
+  border-bottom:1px solid rgba(176,138,62,.28);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.site-header .in{max-width:1080px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-header .brand img{height:64px;width:auto;max-width:min(300px,68vw);display:block;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(74,40,20,.12))}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+.site-nav a{display:block;color:#2a3344;text-decoration:none;padding:9px 13px;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:3px solid transparent;font-weight:600}
+.site-nav a:hover{color:#8b2e1c;border-bottom-color:#c4a15a}
+.site-nav a[aria-current="page"]{color:#8b2e1c;border-bottom-color:#8b2e1c}
+.nav-toggle{display:none;background:rgba(250,243,230,.55);border:2px solid #b08a3e;color:#2a3344;font-size:1rem;padding:8px 14px;cursor:pointer}
+.site-footer{background:#2c1a12;color:#e8d8c0;padding:40px 0 26px;border-top:3px solid #8b2e1c;font-size:.95rem}
+.site-footer .in{max-width:1080px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:2fr 1fr;gap:30px}
+.site-footer h4{font-family:Georgia,serif;color:#f6eee0;margin:0 0 .7em;font-size:1.05rem}
+.site-footer a{color:#e3c98a;text-decoration:none;display:block;margin-bottom:.4em}
+.site-footer a:hover{color:#fff}
+.site-footer p a{display:inline;margin:0;color:#e3c98a;text-decoration:underline;text-underline-offset:2px}
+.site-footer .copy{max-width:1080px;margin:26px auto 0;padding:16px 22px 0;border-top:1px solid rgba(196,161,90,.35);font-size:.82rem}
+@media(max-width:860px){
+ .site-header .brand img{height:50px}
+ .nav-toggle{display:block}
+ .site-nav{display:none;width:100%}.site-nav.open{display:block}
+ .site-header .in{flex-wrap:wrap}
+ .site-nav ul{flex-direction:column}
+ .site-footer .in{grid-template-columns:1fr}
+}
+
+/* ===== Contenuto delle pagine (tutto sotto .mfm, contenuto) ===== */
+.mfm{--rust:#8b2e1c;--rust-d:#6e2416;--brass:#b08a3e;--steel:#2a3344;--steel-2:#4a4450;--cream:#f3ead8;--paper:#faf3e8;--line:#e0d0b6;--brown:#3a2418;
+ font-family:"Helvetica Neue",Arial,sans-serif;color:var(--steel);line-height:1.7;font-size:17px;box-sizing:border-box}
+.mfm *,.mfm *::before,.mfm *::after{box-sizing:border-box}
+.mfm h1,.mfm h2,.mfm h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2;color:var(--steel);margin:0 0 .6em}
+.mfm h1{font-size:clamp(2rem,4.5vw,3.1rem)}
+.mfm h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.mfm h3{font-size:1.25rem}
+.mfm p{margin:0 0 1.1em}
+.mfm a{color:var(--rust)}
+.mfm .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.mfm .sec{padding:56px 0}
+.mfm .sec.alt{background:transparent;border:0}
+.mfm .sec.dark{background:var(--brown);color:#f6eee0}
+.mfm .sec.dark h2,.mfm .sec.dark h3{color:#f6eee0}
+.mfm .kicker{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:.8em;display:block}
+.mfm .lead{font-size:1.2rem;color:var(--steel-2)}
+.mfm .center{text-align:center}
+.mfm .rule{height:3px;width:72px;background:linear-gradient(90deg,var(--rust),var(--brass));border:0;margin:0 0 1.4em}
+.mfm .center .rule{margin-left:auto;margin-right:auto}
+/* hero: stesso mondo della locandina, senza fascia grigia */
+.mfm .hero{background:transparent;color:var(--steel);text-align:center;padding:36px 0 28px;border:0}
+.mfm .hero .logo-big{width:min(680px,94%);height:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 8px 18px rgba(74,40,20,.16)) drop-shadow(0 2px 4px rgba(74,40,20,.10))}
+.mfm .hero .subtitle{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:#7a4e1e;font-size:1.15rem;margin:0 auto 12px!important}
+.mfm .hero p{max-width:640px;margin:0 auto;color:var(--steel-2);font-size:1.1rem}
+.mfm .page-title{background:transparent;color:var(--steel);padding:48px 0 28px;border:0}
+.mfm .page-title h1{color:var(--steel);margin:0 0 .3em}
+.mfm .page-title p{margin:0;color:var(--steel-2);max-width:680px;font-size:1.1rem}
+/* griglie */
+.mfm .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.mfm .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mfm .card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--rust);padding:24px;border-radius:2px}
+.mfm .card h3{margin-bottom:.4em}
+.mfm .card p{margin:0;font-size:.97rem}
+.mfm .btn{display:inline-block;background:var(--rust);color:#fff!important;text-decoration:none;padding:13px 26px;border-radius:2px;font-weight:700;letter-spacing:.04em;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.mfm .btn:hover{background:var(--rust-d)}
+.mfm .btn.ghost{background:transparent;border:2px solid var(--brass);color:var(--steel)!important}
+.mfm .sec.dark .btn.ghost{color:#f6eee0!important;border-color:#c4a15a}
+.mfm .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:1.2em}
+/* video */
+.mfm .video{position:relative;aspect-ratio:16/9;background:#2c1a12;border:4px solid var(--brown);box-shadow:0 14px 36px rgba(74,40,20,.22);overflow:hidden}
+.mfm .video iframe,.mfm .video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mfm .video .vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e9dfc8;background:repeating-linear-gradient(135deg,#25292d 0 18px,#2b2f33 18px 36px)}
+.mfm .video .play{width:74px;height:74px;border-radius:50%;background:var(--rust);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.mfm .video .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.mfm .video .vph small{color:#bfb39a;display:block;margin-top:6px}
+.mfm .note{background:#fff6e0;border-left:5px solid var(--brass);padding:14px 18px;margin:0 0 1.4em;font-size:.97rem}
+.mfm .todo{background:#fde9dc;border:1px dashed var(--rust);color:var(--rust-d);padding:1px 7px;border-radius:3px;font-weight:700;font-size:.92em}
+/* locandina */
+.mfm .poster{margin:0;background:#2c1a12;border:1px solid var(--line);overflow:hidden}
+.mfm .poster img{width:100%;height:auto;display:block;object-fit:contain}
+.mfm .photos figure.poster-thumb{aspect-ratio:3/4}
+/* foto / locandine / collage interi (niente ritaglio) */
+.mfm figure{margin:0}
+.mfm figure img{width:100%;height:auto;object-fit:contain;display:block}
+.mfm .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mfm .photos figure{background:var(--cream);border:1px solid var(--line)}
+.mfm .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.mfm .gallery button{all:unset;cursor:zoom-in;display:block;position:relative;overflow:hidden;border:1px solid var(--line);background:#2c1a12}
+.mfm .gallery button:focus-visible{outline:3px solid var(--brass)}
+.mfm .gallery img{width:100%;height:auto;object-fit:contain;display:block}
+.mfm .gallery span{display:block;padding:10px 12px;background:#2c1a12;color:#f6eee0;font-size:.9rem}
+.mfm .lb{position:fixed;inset:0;background:rgba(15,13,11,.93);z-index:99999;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.mfm .lb.on{display:flex}
+.mfm .lb img{max-width:92vw;max-height:78vh;object-fit:contain;border:6px solid #f5eedf}
+.mfm .lb p{color:#f1e8d4;margin:14px 0 0;text-align:center}
+.mfm .lb button{position:absolute;background:var(--rust);color:#fff;border:0;width:48px;height:48px;font-size:26px;cursor:pointer;border-radius:50%}
+.mfm .lb .x{top:16px;right:16px}.mfm .lb .pv{left:14px;top:50%}.mfm .lb .nx{right:14px;top:50%}
+/* storia */
+.mfm .timeline{border-left:3px solid var(--brass);margin:0 0 0 8px;padding-left:28px}
+.mfm .timeline .t{position:relative;margin-bottom:28px}
+.mfm .timeline .t::before{content:"";position:absolute;left:-38px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--rust);border:3px solid var(--cream)}
+.mfm .timeline .t b{font-family:Georgia,serif;font-size:1.15rem;display:block}
+.mfm blockquote{margin:0 0 1.2em;padding:6px 0 6px 22px;border-left:5px solid var(--rust);font-family:Georgia,serif;font-size:1.35rem;font-style:italic;color:var(--steel)}
+.mfm ul.lista{padding-left:1.2em;margin:0 0 1.2em}.mfm ul.lista li{margin-bottom:.4em}
+/* contatti + form */
+.mfm .info{list-style:none;margin:0;padding:0}
+.mfm .info li{padding:14px 0;border-bottom:1px solid var(--line)}
+.mfm .info b{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.mfm .map{border:4px solid var(--brown);aspect-ratio:4/3;background:var(--cream)}
+.mfm .map iframe{width:100%;height:100%;border:0;display:block}
+.mfm form.prenota{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--rust);padding:30px;max-width:720px}
+.mfm .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mfm .f{margin-bottom:18px}
+.mfm .f label{display:block;font-weight:700;margin-bottom:6px;font-size:.95rem}
+.mfm .f input{width:100%;padding:12px 13px;border:2px solid #cdbf9f;background:#fff;font:inherit;border-radius:2px;color:var(--steel)}
+.mfm .f input:focus{outline:none;border-color:var(--rust)}
+.mfm .f.bad input{border-color:#b3261e;background:#fff3f1}
+.mfm .err{display:none;color:#b3261e;font-size:.88rem;margin-top:5px;font-weight:600}
+.mfm .f.bad .err{display:block}
+.mfm .ok{display:none;background:#e7f3e3;border-left:5px solid #3d7a2e;padding:16px 18px;margin-top:18px;font-weight:600}
+.mfm .ok.on{display:block}
+@media(max-width:860px){
+ .mfm .cols{grid-template-columns:1fr;gap:26px}.mfm .cards{grid-template-columns:1fr}
+ .mfm .photos{grid-template-columns:1fr 1fr}.mfm .gallery{grid-template-columns:1fr 1fr}
+ .mfm .row{grid-template-columns:1fr;gap:0}.mfm .sec{padding:40px 0}
+}
+@media(max-width:520px){.mfm .gallery{grid-template-columns:1fr}.mfm .photos{grid-template-columns:1fr}}
+
+
+.mfm .ok.ok-bad{background:#fbe6e1;border-left-color:#a3371f}
+.mfm .ok a{font-weight:700}
+.mfm .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+</style><link rel="canonical" href="https://museostorieemotori.com/la-nostra-storia.html">
+</head><body>
+<header class="site-header"><div class="in"><a class="brand" href="index.html" aria-label="Storie e Motori, home"><img src="assets/logo-storie-e-motori.png" alt="Storie e Motori"></a><button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="site-nav" id="nav" aria-label="Principale"><ul><li><a href="index.html">Home</a></li><li><a href="il-museo.html">Il Museo</a></li><li><a href="la-nostra-storia.html" aria-current="page">Storia</a></li><li><a href="galleria.html">Galleria</a></li><li><a href="prenotazioni.html">Prenotazioni</a></li><li><a href="contatti.html">Contatti</a></li></ul></nav></div></header>
+<main class="mfm"><div class="page-title"><div class="wrap"><span class="kicker">La nostra storia</span><h1>Il museo dei sogni di Franco Franchina</h1><p>Una passione per i motori e per la memoria che diventa patrimonio di tutta la comunità.</p></div></div>
+<section class="sec"><div class="wrap"><span class="kicker">Come nasce</span><h2>Da una passione a un luogo di tutti</h2><hr class="rule">
+<p>Il museo nasce dalla passione autentica di <strong>Franco Franchina</strong> per i motori e per la storia, coltivata negli anni e oggi condivisa con la comunità grazie al coinvolgimento dei suoi figli. Da qui il nome: <em>Storie e Motori</em>, collezione privata Franco Franchina &amp; Figli.</p>
+<p>Franco lo definisce <strong>«il museo dei miei sogni»</strong>: un luogo che non nasce per stupire soltanto, ma per raccontare, conservare e tramandare.</p></div></section>
+<section class="sec alt"><div class="wrap"><span class="kicker">Tappe</span><h2>Il filo del racconto</h2><hr class="rule">
+<div class="timeline">
+<div class="t"><b>Una vita di passione</b>Una passione per i motori e per la storia coltivata negli anni: moto, Vespe, automobili, biciclette e oggetti del vivere quotidiano, oggi tutti da raccontare.</div>
+<div class="t"><b>Una sede carica di memoria</b>Il museo ha sede nei locali dell'ex scuola elementare, in Piazza Santa Maria, nella frazione Milici, a pochi passi dal Palazzo dei Cavalieri di Malta.</div>
+<div class="t"><b>2 gennaio 2026, ore 18:30 &ndash; L'inaugurazione</b>Il museo, di proprietà privata di Franco Franchina e dei suoi figli, apre le porte al pubblico.</div>
+<div class="t"><b>Oggi</b>Un luogo di comunità, di incontro e di racconto condiviso, che guarda avanti con consapevolezza.</div></div>
+<blockquote>Qui il tempo non corre, non fugge, non si consuma: qui il tempo si ferma, respira e rima con la storia.</blockquote>
+<div class="btns"><a class="btn" href="il-museo.html">Il percorso del museo</a><a class="btn ghost" href="galleria.html">La galleria</a></div></div></section></main>
+<footer class="site-footer"><div class="in"><div><h4>Storie e Motori</h4><p>Collezione privata Franco Franchina &amp; Figli<br>Piazza Santa Maria, frazione Milici<br>98059 Rodì Milici (ME)<br>Tel: <a href="tel:+393927597466">392 759 7466</a><br>Email: <a href="mailto:franchina@museostorieemotori.com">franchina@museostorieemotori.com</a><br>Orari di apertura: Su prenotazione<br><a href="https://www.facebook.com/profile.php?id=61597537581589" target="_blank" rel="noopener noreferrer">Facebook</a></p></div>
+<div><h4>Il sito</h4><a href="index.html">Home</a><a href="il-museo.html">Il Museo</a><a href="la-nostra-storia.html">Storia</a><a href="galleria.html">Galleria</a><a href="prenotazioni.html">Prenotazioni</a><a href="contatti.html">Contatti</a><a href="https://museostorieemotori.com">museostorieemotori.com</a></div></div>
+<div class="copy">&copy; 2026 Storie e Motori &middot; Collezione privata Franco Franchina &amp; Figli &middot; Rodì Milici (ME)</div></footer>
+<script>
+/* Storie e Motori - JS minimo */
+
+(function(){var b=document.querySelector('.nav-toggle'),n=document.querySelector('.site-nav');if(!b)return;
+ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});})();
+
+(function(){document.querySelectorAll('.mfm .video[data-src]').forEach(function(v){
+ var s=(v.getAttribute('data-src')||'').trim(); if(!s) return;
+ var el; if(/\.mp4($|\?)/i.test(s)){el=document.createElement('video');el.src=s;el.controls=true;el.playsInline=true;}
+ else{el=document.createElement('iframe');el.src=s;el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';el.allowFullscreen=true;el.title='Video del museo';}
+ v.innerHTML='';v.appendChild(el);});})();
+
+(function(){var root=document.querySelector('.mfm .gallery');if(!root)return;
+ var items=[].slice.call(root.querySelectorAll('button')),i=0;
+ var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+ lb.innerHTML='<button class="x" aria-label="Chiudi">&times;</button><button class="pv" aria-label="Foto precedente">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Foto successiva">&#8250;</button>';
+ var wrap=document.querySelector('.mfm');wrap.appendChild(lb);
+ var img=lb.querySelector('img'),cap=lb.querySelector('p');
+ function show(n){i=(n+items.length)%items.length;var b=items[i];img.src=b.getAttribute('data-full');img.alt=b.getAttribute('data-cap');cap.textContent=b.getAttribute('data-cap')+'  ('+(i+1)+'/'+items.length+')';lb.classList.add('on');}
+ function hide(){lb.classList.remove('on');}
+ items.forEach(function(b,n){b.addEventListener('click',function(){show(n);});});
+ lb.querySelector('.x').onclick=hide;lb.querySelector('.pv').onclick=function(){show(i-1)};lb.querySelector('.nx').onclick=function(){show(i+1)};
+ lb.addEventListener('click',function(e){if(e.target===lb)hide();});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+})();
+
+(function(){var f=document.querySelector('.mfm form.prenota');if(!f)return;
+ var d=f.querySelector('[name=data]');var t=new Date();
+ var iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+ d.min=iso;
+ var rules={
+  nome:function(v){return v.trim().length>=2||'Scrivi il tuo nome.';},
+  cognome:function(v){return v.trim().length>=2||'Scrivi il tuo cognome.';},
+  email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Controlla l\u2019email: deve essere come nome@esempio.it';},
+  telefono:function(v){var n=v.replace(/[\s.\-()]/g,'').replace(/^\+/,'');return (/^\d{6,15}$/.test(n))||'Scrivi un numero di telefono valido, solo cifre (es. 333 1234567).';},
+  data:function(v){if(!v)return 'Scegli la data della visita.';return v>=iso||'La data non pu\u00f2 essere nel passato.';},
+  persone:function(v){var n=parseInt(v,10);return (n>=1&&n<=200)||'Indica quante persone siete (almeno 1).';}
+ };
+ function check(inp){var r=rules[inp.name];var ok=r?r(inp.value):true;var box=inp.closest('.f');var e=box.querySelector('.err');
+  if(ok===true){box.classList.remove('bad');}else{box.classList.add('bad');e.textContent=ok;}return ok===true;}
+ f.querySelectorAll('input').forEach(function(inp){inp.addEventListener('blur',function(){check(inp);});inp.addEventListener('input',function(){if(inp.closest('.f').classList.contains('bad'))check(inp);});});
+ f.addEventListener('submit',function(ev){ev.preventDefault();var all=true,first=null;
+  f.querySelectorAll('input').forEach(function(inp){if(!check(inp)){all=false;if(!first)first=inp;}});
+  var ok=f.querySelector('.ok');
+  if(!all){ok.classList.remove('on');if(first)first.focus();return;}
+  var ep=(f.getAttribute('data-endpoint')||'').trim();
+  function done(real){ok.innerHTML='Grazie! La tua richiesta di prenotazione \u00e8 stata inviata. <br>Ricorda: <b>la prenotazione \u00e8 da confermare da parte del museo</b>, che ti contatter\u00e0 per email o telefono.';ok.classList.add('on');f.reset();d.min=iso;ok.scrollIntoView({behavior:'smooth',block:'center'});}
+  if(!ep){done(false);return;}
+  fetch(ep,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done(true);}).catch(function(){ok.classList.add('on');ok.textContent='Ops, non siamo riusciti a inviare la richiesta. Riprova pi\u00f9 tardi o contattaci per telefono.';});
+ });
+})();
+
+</script></body></html>
