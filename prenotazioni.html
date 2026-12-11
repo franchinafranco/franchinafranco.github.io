@@ -200,6 +200,21 @@ body::before{
 <p style="margin-top:22px">Preferisci chiamare o scrivere? Telefono: <a href="tel:+393927597466">392 759 7466</a> &middot; Email: <a href="mailto:franchina@museostorieemotori.com">franchina@museostorieemotori.com</a><br>Orari di apertura: su prenotazione.</p></div></section></main>
 <footer class="site-footer"><div class="in"><div><h4>Storie e Motori</h4><p>Collezione privata Franco Franchina &amp; Figli<br>Piazza Santa Maria, frazione Milici<br>98059 Rodì Milici (ME)<br>Tel: <a href="tel:+393927597466">392 759 7466</a><br>Email: <a href="mailto:franchina@museostorieemotori.com">franchina@museostorieemotori.com</a><br>Orari di apertura: Su prenotazione<br><a href="https://www.facebook.com/profile.php?id=61597537581589" target="_blank" rel="noopener noreferrer">Facebook</a></p></div>
 <div><h4>Il sito</h4><a href="index.html">Home</a><a href="il-museo.html">Il Museo</a><a href="la-nostra-storia.html">Storia</a><a href="galleria.html">Galleria</a><a href="prenotazioni.html">Prenotazioni</a><a href="contatti.html">Contatti</a><a href="https://museostorieemotori.com">museostorieemotori.com</a></div></div>
+<div class="visite" id="contatore-visite" style="text-align:center;font-size:.95rem;opacity:.85;margin:6px 0 4px;display:none">Visitatori del sito: <strong id="contatore-numero">–</strong></div>
+<script>
+(function(){
+ var B='https://abacus.jasoncameron.dev/',NS='museostorieemotori-com',K='visite';
+ var gia=false;try{gia=sessionStorage.getItem('sm_visita')==='1';}catch(e){}
+ var url=B+(gia?'get/':'hit/')+NS+'/'+K;
+ fetch(url).then(function(r){return r.json();}).then(function(j){
+  if(j&&typeof j.value==='number'){
+   document.getElementById('contatore-numero').textContent=j.value.toLocaleString('it-IT');
+   document.getElementById('contatore-visite').style.display='block';
+   try{sessionStorage.setItem('sm_visita','1');}catch(e){}
+  }
+ }).catch(function(){});
+})();
+</script>
 <div class="copy">&copy; 2026 Storie e Motori &middot; Collezione privata Franco Franchina &amp; Figli &middot; Rodì Milici (ME)</div></footer>
 <script>
 /* Storie e Motori - JS minimo */
