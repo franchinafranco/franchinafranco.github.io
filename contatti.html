@@ -183,13 +183,59 @@ body::before{
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Museum",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://museostorieemotori.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contatti",
+      "item": "https://museostorieemotori.com/contatti.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://museostorieemotori.com/contatti.html#pagina",
+  "url": "https://museostorieemotori.com/contatti.html",
+  "name": "Contatti | Museo Storie e Motori – Piazza Santa Maria, Rodì Milici (ME)",
+  "description": "Contatti del Museo Storie e Motori, collezione privata Franco Franchina & Figli, a Rodì Milici (Messina): indirizzo, telefono 392 759 7466, email e mappa. Visite su prenotazione.",
+  "inLanguage": "it-IT",
+  "isPartOf": {
+    "@id": "https://museostorieemotori.com/#sito"
+  },
+  "about": {
+    "@id": "https://museostorieemotori.com/#museo"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Museum",
+    "TouristAttraction"
+  ],
   "@id": "https://museostorieemotori.com/#museo",
   "name": "Museo Storie e Motori – Collezione privata Franco Franchina & Figli",
+  "alternateName": [
+    "Museo Storico dei Motori Rodì Milici",
+    "Museo Franchina & Figli",
+    "Storie e Motori"
+  ],
+  "description": "Museo di moto d'epoca, Vespe e auto storiche funzionanti a Milici, Rodì Milici (Messina, Sicilia): collezione privata Franco Franchina & Figli. Visite su prenotazione.",
   "url": "https://museostorieemotori.com/",
   "logo": "https://museostorieemotori.com/assets/logo-storie-e-motori.png",
   "image": "https://museostorieemotori.com/assets/anteprima-social.jpg",
-  "telephone": "+39 392 759 7466",
+  "telephone": "+393927597466",
   "email": "franchina@museostorieemotori.com",
   "address": {
     "@type": "PostalAddress",
@@ -199,8 +245,16 @@ body::before{
     "postalCode": "98059",
     "addressCountry": "IT"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 38.0837783,
+    "longitude": 15.1709132
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=38.0837783%2C15.1709132",
+  "areaServed": "Rodì Milici, Messina, Sicilia",
   "sameAs": [
-    "https://www.facebook.com/profile.php?id=61597537581589"
+    "https://www.facebook.com/profile.php?id=61597537581589",
+    "https://youtu.be/zIfcANsb2cA"
   ]
 }
 </script>
